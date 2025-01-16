@@ -11,20 +11,21 @@
             <div class="search-bar">
                 <input type="search" placeholder="search..." id="search">
                 <button id="search-btn">go</button>
-                <label for="sort-options" style="display: none;">sort</label>
+                <label for="sort-options" style="display: none;">Sort</label>
                 <select id="sort-options" class="dropdown">
                     <option value="completed">completed</option>
                     <option value="unfinished">unfinished</option>
-                    <option value="alphabetical">alphabetically</option>
-                    <option value="date-asc">date (oldest first)</option>
-                    <option value="date-desc">date (newest first)</option>
+                    <option value="alphabetical">A-Z</option>
+                    <option value="reverse-alphabetical">Z-A</option>
                 </select>
+                <input type="date" id="date-sort" class="date-sort">
             </div>
             <div class="header-actions">
                 <button id="settings-btn">settings</button>
                 <button id="add-btn">+ add new</button>
             </div>
         </header>
+        <div id="task-list"></div>
 
         <script src="scripts/main.js"></script>
     </body>

@@ -67,6 +67,19 @@ body {
     border-color: lightsteelblue; 
 }
 
+.date-sort {
+    background: white;
+    padding: 8px;
+    font-size: 16px;
+    border-radius: 4px;
+    border: 1px solid #353535;
+    cursor: pointer;
+}
+
+.date-sort input:focus {
+    outline: none;
+    border-color: lightsteelblue; 
+}
 
 .header-actions button {
     background: white;
