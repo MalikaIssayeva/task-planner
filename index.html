@@ -11,13 +11,31 @@
             <div class="search-bar">
                 <input type="search" placeholder="search..." id="search">
                 <button id="search-btn">go</button>
+                <label for="sort-options" style="display: none;">sort</label>
+                <select id="sort-options" class="dropdown">
+                    <option value="completed">completed</option>
+                    <option value="unfinished">unfinished</option>
+                    <option value="alphabetical">alphabetically</option>
+                    <option value="date-asc">date (oldest first)</option>
+                    <option value="date-desc">date (newest first)</option>
+                </select>
             </div>
             <div class="header-actions">
-                <button id="filter-btn">filter</button>
                 <button id="settings-btn">settings</button>
                 <button id="add-btn">+ add new</button>
             </div>
         </header>
+
         <script src="scripts/main.js"></script>
     </body>
 </html>
+
+
+
+<!-- <div class="container">
+    <input class="input-field" id="reminderTitle" type="text" placeholder="name">
+    <textarea class="input-field" id="reminderDescription" placeholder="task"></textarea>
+    <input class="input-field" id="reminderTime" type="datetime-local">
+    <button onclick="addReminder()">add reminder</button>
+    <div class="reminder-list" id="reminderList"></div>
+</div> -->

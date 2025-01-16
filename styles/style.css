@@ -53,6 +53,21 @@ body {
     border-color: lightsteelblue; 
 }
 
+.dropdown {
+    background: white;
+    padding: 8px;
+    font-size: 16px;
+    border-radius: 4px;
+    border: 1px solid #353535;
+    cursor: pointer;
+}
+
+.dropdown:focus {
+    outline: none;
+    border-color: lightsteelblue; 
+}
+
+
 .header-actions button {
     background: white;
     padding: 8px;
