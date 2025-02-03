@@ -11,29 +11,30 @@ document.addEventListener("DOMContentLoaded", () => {
         taskName.type = 'text';
         taskName.placeholder = 'name';
 
-        container.append(taskName);
+        const taskDescription = document.createElement('textarea');
+        taskDescription.classList.add('input-field');
+        taskDescription.id = 'taskDescription';
+        taskDescription.placeholder= 'task...';
+
+        const timeReminder = document.createElement('input');
+        timeReminder.classList.add('input-field');
+        timeReminder.id = 'timeReminder';
+        timeReminder.type = 'datetime-local';
+
+        const addReminder = document.createElement('button');
+        addReminder.classList.add('input-field');
+        addReminder.textContent = 'add task';
+        addReminder.onclick = function() {
+            //
+        };
+
+
+
+        container.append(taskName, taskDescription, timeReminder, addReminder);
         document.body.appendChild(container);
 
     }
 });
-
-
-        // // Создаем элементы ввода
-        // const reminderTitle = document.createElement('input');
-        // reminderTitle.classList.add('input-field');
-        // reminderTitle.id = 'reminderTitle';
-        // reminderTitle.type = 'text';
-        // reminderTitle.placeholder = 'name';
-
-        // const reminderDescription = document.createElement('textarea');
-        // reminderDescription.classList.add('input-field');
-        // reminderDescription.id = 'reminderDescription';
-        // reminderDescription.placeholder = 'task';
-
-        // const reminderTime = document.createElement('input');
-        // reminderTime.classList.add('input-field');
-        // reminderTime.id = 'reminderTime';
-        // reminderTime.type = 'datetime-local';
 
         // // Создаем кнопку
         // const addReminderButton = document.createElement('button');
