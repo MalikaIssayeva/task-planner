@@ -27,10 +27,14 @@ document.addEventListener("DOMContentLoaded", () => {
         addReminder.onclick = function() {
             //
         };
+        
+        const statusCompleted = document.createElement('input');
+        statusCompleted.classList.add('input-field');
+        statusCompleted.id = 'statusCheck';
+        statusCompleted.value = 'finished';
+        statusCompleted.type = 'checkbox';
 
-
-
-        container.append(taskName, taskDescription, timeReminder, addReminder);
+        container.append(taskName, taskDescription, timeReminder, addReminder, statusCompleted);
         document.body.appendChild(container);
 
     }
