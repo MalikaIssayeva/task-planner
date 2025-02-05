@@ -110,19 +110,41 @@ body {
     padding: 1rem 2rem; 
     font-size: 16px;
     margin-top: 20px;
-    border-radius: 4px;
+    border-radius: 8px;
     border: 1px solid #353535;
     cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
-.taskName input {
+.input-field {
     border-radius: 4px;
     padding: 8px;
     font-size: 16px;
     border: 1px solid #353535;
 }
 
-.taskName input:focus {
+.input-field:focus {
     outline: none;
     border-color: lightsteelblue; 
+}
+
+.input-field[type="button"],
+button.input-field {
+    background: white;
+    padding: 8px;
+    font-size: 16px;
+    border-radius: 4px;
+    border: 1px solid #353535;
+    cursor: pointer;
+}
+
+button.input-field:hover {
+    border-color: lightsteelblue; 
+    background-color: lightsteelblue;
+    color: aliceblue;
+}
+
+.input-field[type="checkbox"] {
+    width: auto;
+    margin-top: 10px;
 }
