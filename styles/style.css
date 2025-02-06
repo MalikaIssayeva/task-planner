@@ -1,13 +1,11 @@
 body {
     margin: 0;
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    padding-top: 70px;
-    padding-left: 5%;
 }
 
 .header {
-    position: fixed;
-    top: 0;
+    position: sticky; /* Используем sticky вместо fixed */
+    top: 0; /* Хэдер будет "прилипать" к верхней части экрана */
     left: 0;
     z-index: 1000;
     width: 100%;
@@ -16,11 +14,12 @@ body {
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    padding: 1rem 2rem; 
+    padding: 1rem 2rem;
     height: 70px;
     border-bottom: 1px solid #ddd;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     transition: top 0.3s;
+    background-color: white; /* Обеспечивает фоновый цвет, чтобы не было просветов */
 }
 
 .logo {
