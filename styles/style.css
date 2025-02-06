@@ -17,8 +17,9 @@ body {
     align-items: center;
     flex-wrap: wrap;
     padding: 1rem 2rem; 
-    border: 1px solid black;
     height: 70px;
+    border-bottom: 1px solid #ddd;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
 .logo {
@@ -106,21 +107,23 @@ body {
     align-items: baseline;
     width: 20%;
     flex-wrap: wrap;
-    flex-direction: column;
+    flex-direction: row;
     padding: 1rem 2rem; 
     font-size: 16px;
     margin-top: 20px;
     border-radius: 8px;
-    border: 1px solid #353535;
+    border: 1px solid #ddd;
     cursor: pointer;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
 .input-field {
     border-radius: 4px;
-    padding: 8px;
+    padding: 1rem;
     font-size: 16px;
-    border: 1px solid #353535;
+    border: 1px solid #ddd;
+    width: 100%;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
 .input-field:focus {
@@ -131,10 +134,7 @@ body {
 .input-field[type="button"],
 button.input-field {
     background: white;
-    padding: 8px;
-    font-size: 16px;
-    border-radius: 4px;
-    border: 1px solid #353535;
+    border: 1px solid #ddd;
     cursor: pointer;
 }
 
@@ -147,4 +147,12 @@ button.input-field:hover {
 .input-field[type="checkbox"] {
     width: auto;
     margin-top: 10px;
+}
+
+#taskDescription {
+    width: 100%;
+    padding: 1rem;
+    font-size: 16px;
+    box-sizing: border-box;
+    resize: vertical;
 }

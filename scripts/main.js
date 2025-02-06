@@ -5,12 +5,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const container = document.createElement('div');
         container.classList.add('container');
 
-        const taskName = document.createElement('input');
-        taskName.classList.add('input-field');
-        taskName.id = 'taskName';
-        taskName.type = 'text';
-        taskName.placeholder = 'name';
-
         const taskDescription = document.createElement('textarea');
         taskDescription.classList.add('input-field');
         taskDescription.id = 'taskDescription';
@@ -23,7 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const addReminder = document.createElement('button');
         addReminder.classList.add('input-field');
-        addReminder.textContent = 'add task';
+        addReminder.textContent = 'save';
         addReminder.onclick = function() {
             //
         };
@@ -34,7 +28,7 @@ document.addEventListener("DOMContentLoaded", () => {
         statusCompleted.value = 'finished';
         statusCompleted.type = 'checkbox';
 
-        container.append(taskName, taskDescription, timeReminder, addReminder, statusCompleted);
+        container.append(taskDescription, timeReminder, addReminder, statusCompleted);
         document.body.appendChild(container);
 
     }
