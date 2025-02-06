@@ -36,16 +36,7 @@ document.addEventListener("DOMContentLoaded", () => {
         taskList.appendChild(container);
     }
 
-    const header = document.getElementById("main-header");
 
-    window.onscroll = function () {
-        const sticky = header.offsetTop;
-        if (window.scrollY > sticky) {
-            header.classList.add("sticky");
-        } else {
-            header.classList.remove("sticky");
-        }
-    };
 });
 
 
