@@ -27,8 +27,13 @@ document.addEventListener("DOMContentLoaded", () => {
         statusCompleted.id = 'statusCheck';
         statusCompleted.value = 'finished';
         statusCompleted.type = 'checkbox';
+        
+        const label = document.createElement('label');
+        label.setAttribute('for', 'statusCheck');
+        label.textContent = 'Finished';
 
-        container.append(taskDescription, timeReminder, addReminder, statusCompleted);
+
+        container.append(taskDescription, timeReminder, addReminder, statusCompleted, label);
         document.body.appendChild(container);
 
     }
@@ -103,3 +108,16 @@ document.addEventListener("DOMContentLoaded", () => {
         //     }
         // });
         
+
+//         window.onscroll = function() {myFunction()};
+
+// var header = document.getElementById("myHeader");
+// var sticky = header.offsetTop;
+
+// function myFunction() {
+//   if (window.pageYOffset > sticky) {
+//     header.classList.add("sticky");  // Добавляем класс "sticky", когда страница прокручена
+//   } else {
+//     header.classList.remove("sticky");  // Убираем класс, если страница прокручена обратно
+//   }
+// }
