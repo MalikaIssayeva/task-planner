@@ -1,6 +1,9 @@
 document.addEventListener("DOMContentLoaded", () => {
     const addButton = document.getElementById("add-btn");
+    const taskList = document.getElementById("task-list");
+
     addButton.addEventListener("click", addfunction);
+
     function addfunction() {
         const container = document.createElement('div');
         container.classList.add('container');
@@ -8,36 +11,56 @@ document.addEventListener("DOMContentLoaded", () => {
         const taskDescription = document.createElement('textarea');
         taskDescription.classList.add('input-field');
         taskDescription.id = 'taskDescription';
-        taskDescription.placeholder= 'task...';
+        taskDescription.placeholder = 'task...';
 
         const timeReminder = document.createElement('input');
         timeReminder.classList.add('input-field');
-        timeReminder.id = 'timeReminder';
         timeReminder.type = 'datetime-local';
 
         const addReminder = document.createElement('button');
         addReminder.classList.add('input-field');
         addReminder.textContent = 'save';
-        addReminder.onclick = function() {
-            //
-        };
-        
+
         const statusCompleted = document.createElement('input');
         statusCompleted.classList.add('input-field');
-        statusCompleted.id = 'statusCheck';
-        statusCompleted.value = 'finished';
         statusCompleted.type = 'checkbox';
-        
+
+        const uniqueId = `statusCheck-${Date.now()}`;
+        statusCompleted.id = uniqueId;
+
         const label = document.createElement('label');
-        label.setAttribute('for', 'statusCheck');
+        label.setAttribute('for', uniqueId);
         label.textContent = 'Finished';
 
-
         container.append(taskDescription, timeReminder, addReminder, statusCompleted, label);
-        document.body.appendChild(container);
-
+        taskList.appendChild(container);
     }
+
+    const header = document.getElementById("main-header");
+
+    window.onscroll = function () {
+        const sticky = header.offsetTop;
+        if (window.scrollY > sticky) {
+            header.classList.add("sticky");
+        } else {
+            header.classList.remove("sticky");
+        }
+    };
 });
+
+
+//         window.onscroll = function() {myFunction()};
+
+// var header = document.getElementById("myHeader");
+// var sticky = header.offsetTop;
+
+// function myFunction() {
+//   if (window.pageYOffset > sticky) {
+//     header.classList.add("sticky");  // Добавляем класс "sticky", когда страница прокручена
+//   } else {
+//     header.classList.remove("sticky");  // Убираем класс, если страница прокручена обратно
+//   }
+// }
 
         // // Создаем кнопку
         // const addReminderButton = document.createElement('button');
@@ -109,15 +132,3 @@ document.addEventListener("DOMContentLoaded", () => {
         // });
         
 
-//         window.onscroll = function() {myFunction()};
-
-// var header = document.getElementById("myHeader");
-// var sticky = header.offsetTop;
-
-// function myFunction() {
-//   if (window.pageYOffset > sticky) {
-//     header.classList.add("sticky");  // Добавляем класс "sticky", когда страница прокручена
-//   } else {
-//     header.classList.remove("sticky");  // Убираем класс, если страница прокручена обратно
-//   }
-// }
