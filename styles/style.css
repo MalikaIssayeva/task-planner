@@ -88,7 +88,6 @@ body {
     font-size: 16px;
     border: 1px solid #ddd;
     width: 100%;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
 .input-field:focus {
@@ -97,6 +96,7 @@ body {
 }
 
 .input-field[type="button"],
+.input-field[type="datetime-local"],
 button.input-field {
     background: white;
     border: 1px solid #ddd;
