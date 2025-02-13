@@ -5,6 +5,7 @@ export function createTask(task = { id: Date.now(), description: '', time: '', c
 
     const taskDescription = document.createElement('textarea');
     taskDescription.classList.add('input-field');
+    taskDescription.id = 'taskDescription';
     taskDescription.placeholder = 'task...';
     taskDescription.value = task.description;
 
