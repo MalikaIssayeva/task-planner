@@ -12,7 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 });
 
-function loadTasks() {
+export function loadTasks() {
     const taskList = document.getElementById("task-list");
     for (let key in localStorage) {
         if (key.startsWith('task-')) {
