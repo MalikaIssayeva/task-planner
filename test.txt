@@ -1,151 +1,129 @@
-Да, вы можете разделить код для сохранения контейнера в `localStorage` в отдельный файл, чтобы сделать вашу архитектуру более организованной. Это будет хорошей практикой, так как позволит поддерживать код легко и централизованно.
+Понял! Ты хочешь, чтобы сортировка выполнялась при нажатии на кнопку **Go** в функции `filterTasks()` в файле `data.js`. Тогда логика сортировки будет внутри обработчика нажатия кнопки, а не в `loadTasks()`. Давай переделаем код так, чтобы сортировка выполнялась внутри обработчика кнопки.
 
-### Структура файлов
-У вас уже есть следующая структура:
-```
-├── index.html
-├── README.md
-├── scripts
-│   ├── main.js
-│   ├── ui.js
-│   └── storage.js   <-- Добавим новый файл для работы с localStorage
-└── styles
-    └── style.css
-```
+### Шаги:
+1. Когда пользователь нажимает кнопку "Go", нужно собрать все задачи из `localStorage`.
+2. Применить сортировку в зависимости от выбранных параметров (по статусу, по дате или по описанию).
+3. Загрузить отсортированные задачи в DOM.
 
-Теперь давайте добавим код для работы с `localStorage` в новый файл **storage.js**, и затем подключим его в **main.js**.
+### 1. Обновленный код для `data.js`
 
-### Шаг 1: Создание **storage.js**
+В этом примере мы будем сортировать задачи по выбранному критерию:
 
-В файле **storage.js** будет функция для сохранения данных в `localStorage` и загрузки их из `localStorage`. Эта функция будет использоваться в **main.js** для сохранения задач.
+- **по статусу** (finished / unfinished)
+- **по описанию** (A-Z / Z-A)
+- **по дате** (по возрастанию или убыванию)
 
 ```javascript
-// storage.js
+import { loadTasks } from "./main";
 
-// Функция для сохранения задач в localStorage
-export function saveTasksToLocalStorage(tasks) {
-    localStorage.setItem('tasks', JSON.stringify(tasks));
-}
+export function filterTasks(container) {
+    const search = document.getElementById('search').value;
+    const sortOption = document.getElementById('sort-options').value;
+    const dateSort = document.getElementById('date-sort').value;
+    const goBtn = document.getElementById('search-btn');
 
-// Функция для загрузки задач из localStorage
-export function loadTasksFromLocalStorage() {
-    const tasks = localStorage.getItem('tasks');
-    return tasks ? JSON.parse(tasks) : [];
-}
-```
+    goBtn.addEventListener('click', () => {
+        const tasks = []; // Массив для хранения всех задач
 
-### Шаг 2: Изменения в **main.js**
+        // Извлекаем все задачи из localStorage
+        for (let key in localStorage) {
+            if (key.startsWith('task-')) {
+                const task = JSON.parse(localStorage.getItem(key));
+                tasks.push(task);
+            }
+        }
 
-Теперь, когда у вас есть функции для работы с `localStorage`, вы можете использовать их в **main.js** для сохранения и загрузки задач. Мы будем загружать задачи из `localStorage` при инициализации страницы и сохранять их, когда они создаются.
+        // Применяем фильтрацию по описанию (если нужно)
+        if (search) {
+            tasks = tasks.filter(task => task.description.toLowerCase().includes(search.toLowerCase()));
+        }
 
-```javascript
-// main.js
-import { createTask } from "./ui.js";
-import { saveTasksToLocalStorage, loadTasksFromLocalStorage } from "./storage.js";
+        // Применяем сортировку
+        switch (sortOption) {
+            case 'completed':
+                tasks.sort((a, b) => b.completed - a.completed); // сортируем по статусу (закрыта/не закрыта)
+                break;
+            case 'unfinished':
+                tasks.sort((a, b) => a.completed - b.completed); // сортируем по статусу (незакрыта/закрыта)
+                break;
+            case 'alphabetical':
+                tasks.sort((a, b) => a.description.localeCompare(b.description)); // сортировка по описанию (A-Z)
+                break;
+            case 'reverse-alphabetical':
+                tasks.sort((a, b) => b.description.localeCompare(a.description)); // сортировка по описанию (Z-A)
+                break;
+            default:
+                break;
+        }
 
-document.addEventListener("DOMContentLoaded", () => {
-    const addButton = document.getElementById("add-btn");
-    const taskList = document.getElementById("task-list");
+        // Если сортировка по дате, добавляем дополнительную сортировку
+        if (dateSort) {
+            tasks.sort((a, b) => {
+                const dateA = new Date(a.time);
+                const dateB = new Date(b.time);
+                return dateSort === 'asc' ? dateA - dateB : dateB - dateA;
+            });
+        }
 
-    // Загружаем уже сохраненные задачи из localStorage
-    const tasks = loadTasksFromLocalStorage();
-    tasks.forEach(task => {
-        taskList.appendChild(createTask(task.description, task.reminder, task.isCompleted));
-    });
-
-    addButton.addEventListener("click", () => {
-        const newTask = createTask();
-        taskList.appendChild(newTask);
-
-        // Сохраняем обновленный список задач в localStorage
-        const taskElements = document.querySelectorAll('.container');
-        const taskData = Array.from(taskElements).map(task => {
-            const description = task.querySelector('#taskDescription').value;
-            const reminder = task.querySelector('input[type="datetime-local"]').value;
-            const isCompleted = task.querySelector('input[type="checkbox"]').checked;
-            return { description, reminder, isCompleted };
+        // Очищаем контейнер и добавляем отсортированные задачи
+        container.innerHTML = ''; // Очищаем текущие задачи в DOM
+        tasks.forEach(task => {
+            const taskElement = createTask(task); // Функция для создания задачи
+            container.appendChild(taskElement); // Добавляем в контейнер
         });
-
-        saveTasksToLocalStorage(taskData);
     });
-});
-```
-
-### Шаг 3: Изменения в **ui.js**
-
-В **ui.js** нужно будет немного изменить функцию `createTask`, чтобы она принимала параметры для задания значений, если задачи уже были загружены из `localStorage`.
-
-```javascript
-// ui.js
-export function createTask(description = '', reminder = '', isCompleted = false) {
-    const container = document.createElement('div');
-    container.classList.add('container');
-
-    const taskDescription = document.createElement('textarea');
-    taskDescription.classList.add('input-field');
-    taskDescription.id = 'taskDescription';
-    taskDescription.placeholder = 'task...';
-    taskDescription.value = description;  // Заполняем описание, если оно есть
-
-    const timeReminder = document.createElement('input');
-    timeReminder.classList.add('input-field');
-    timeReminder.type = 'datetime-local';
-    timeReminder.value = reminder;  // Заполняем напоминание, если оно есть
-
-    const addReminder = document.createElement('button');
-    addReminder.classList.add('input-field');
-    addReminder.textContent = 'save';
-
-    const statusCompleted = document.createElement('input');
-    statusCompleted.classList.add('input-field');
-    statusCompleted.type = 'checkbox';
-    statusCompleted.checked = isCompleted;  // Заполняем статус, если он есть
-
-    const uniqueId = `statusCheck-${Date.now()}`;
-    statusCompleted.id = uniqueId;
-
-    const label = document.createElement('label');
-    label.setAttribute('for', uniqueId);
-    label.textContent = 'Finished';
-
-    container.append(taskDescription, timeReminder, addReminder, statusCompleted, label);
-    return container;
 }
 ```
 
-### Шаг 4: Обновление **index.html**
+### Объяснение кода:
 
-Убедитесь, что вы подключили все ваши файлы JavaScript как модули в HTML.
+1. **Сбор задач из `localStorage`:**
+   Все задачи, начинающиеся с ключа `task-`, извлекаются из `localStorage` и добавляются в массив `tasks`.
+
+2. **Фильтрация по поисковому запросу:**
+   Если в поле поиска есть текст, то фильтруем задачи по совпадению в описании.
+
+3. **Сортировка по выбранному параметру:**
+   - Если выбран сортировка по статусу (finished/unfinished), то сортируем задачи в зависимости от их завершенности.
+   - Для сортировки по алфавиту (`alphabetical` или `reverse-alphabetical`) используется метод `localeCompare` для строк.
+   - Для сортировки по дате (`dateSort`), проверяется выбранный порядок (`asc` или `desc`), и задачи сортируются с помощью объекта `Date`.
+
+4. **Очищаем контейнер и добавляем отсортированные задачи:**
+   После сортировки очищаем текущий список задач в DOM и добавляем отсортированные задачи.
+
+### 2. Как это работает:
+
+- При нажатии на кнопку **Go**, будет выполнена сортировка и фильтрация задач, и они будут отображены в `container`.
+- Ты можешь вызывать функцию `filterTasks()` в `DOMContentLoaded` или в другом месте, передав ей контейнер, в который должны быть добавлены отсортированные задачи.
+
+### 3. Обновленный HTML для фильтрации:
+
+Убедись, что твои элементы в HTML соответствуют ожидаемым данным:
 
 ```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Task Manager</title>
-    <link rel="stylesheet" href="styles/style.css">
-</head>
-<body>
-    <header>
-        <button id="add-btn">Add Task</button>
-    </header>
-
-    <div id="task-list"></div>
-
-    <script type="module" src="scripts/main.js"></script>
-    <script type="module" src="scripts/ui.js"></script>
-    <script type="module" src="scripts/storage.js"></script>
-</body>
-</html>
+<input type="search" placeholder="search..." id="search">
+<select id="sort-options">
+    <option value="completed">Finished</option>
+    <option value="unfinished">Unfinished</option>
+    <option value="alphabetical">A-Z</option>
+    <option value="reverse-alphabetical">Z-A</option>
+</select>
+<input type="date" id="date-sort">
+<button id="search-btn">Go</button>
 ```
 
-### Подытожим:
+Теперь при нажатии на кнопку **Go** задачи будут фильтроваться и сортироваться по заданным критериям.
 
-1. **storage.js**: Функции для работы с `localStorage`.
-2. **ui.js**: Функция для создания задач.
-3. **main.js**: Логика обработки событий, создание задач и сохранение их в `localStorage`.
+### 4. Подключение этой функции:
 
-Теперь ваш код организован в модули, и задачи будут сохраняться в `localStorage`, а при перезагрузке страницы задачи будут загружаться обратно.
+Чтобы использовать эту функцию в основном файле, подключи её в нужном месте:
 
-Если есть еще вопросы или что-то не ясно, дай знать!
+```javascript
+import { filterTasks } from "./data.js";
+
+// Вызываем filterTasks, передав нужный контейнер
+const container = document.getElementById('task-list');
+filterTasks(container);
+```
+
+Это обеспечит функциональность фильтрации и сортировки при нажатии на кнопку.
