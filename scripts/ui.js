@@ -30,6 +30,18 @@ export function createTask(task = { id: Date.now(), description: '', time: '', c
     label.setAttribute('for', uniqueId);
     label.textContent = 'Finished';
 
+    const selectCheckbox = document.createElement('input');
+    selectCheckbox.type = 'checkbox';
+    selectCheckbox.classList.add('select-task', 'hidden');
+
+    const deleteId = `id-${task.id}`;
+    selectCheckbox.id = deleteId;
+
+    const deleteLabel = document.createElement('label');
+    deleteLabel.setAttribute('for', deleteId);
+    deleteLabel.textContent = 'Delete';
+    deleteLabel.classList.add('select-task', 'hidden')
+
     addReminder.addEventListener('click', () => {
         const currentTask = {
             id: task.id,
@@ -38,9 +50,9 @@ export function createTask(task = { id: Date.now(), description: '', time: '', c
             completed: statusCompleted.checked
         };
         localStorage.setItem(`task-${task.id}`, JSON.stringify(currentTask));
-        alert('Task saved!');
+        container.style.backgroundColor = '#bdccc6cc';
     });
 
-    container.append(taskDescription, timeReminder, addReminder, statusCompleted, label);
+    container.append(taskDescription, timeReminder, addReminder, statusCompleted, label, selectCheckbox, deleteLabel);
     return container;
 }

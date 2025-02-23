@@ -11,17 +11,48 @@
             <div class="logo">task-planner</div>
             <div class="search-bar">
                 <input type="search" placeholder="search..." id="search">
-                <select id="sort-options" class="dropdown">
-                    <option value="completed">finished</option>
-                    <option value="unfinished">unfinished</option>
-                    <option value="alphabetical">A-Z</option>
-                    <option value="reverse-alphabetical">Z-A</option>
-                </select>
-                <input type="date" id="date-sort" class="date-sort">
-                <button id="search-btn">go</button>
-            </div>
+                <button id="filter-btn">Filter</button>
+                <div id="filter-modal" class="filter-modal">
+                    <div class="filter-content">
+                        <h3>Filters</h3>
+                        <div class="filter-group">
+                            <label for="status-filter">Status:</label>
+                            <select id="status-filter" class="dropdown">
+                                <option value="all">All</option>
+                                <option value="completed">Finished</option>
+                                <option value="unfinished">Unfinished</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="alphabetical-filter">Alphabetical:</label>
+                            <select id="alphabetical-filter" class="dropdown">
+                                <option value="none">None</option>
+                                <option value="alphabetical">A-Z</option>
+                                <option value="reverse-alphabetical">Z-A</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="date-sort">Date:</label>
+                            <select id="date-sort" class="date-sort">
+                                <option value="asc">Ascending</option>
+                                <option value="desc">Descending</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="start-date">Start Date:</label>
+                            <input type="date" id="start-date">
+                        </div>
+                        <div class="filter-group">
+                            <label for="end-date">End Date:</label>
+                            <input type="date" id="end-date">
+                        </div>
+                        <button id="apply-filters">Apply Filters</button>
+                    </div>
+                </div>
+                <button id="search-btn">Go</button>
+            </div>            
             <div class="header-actions">
-                <button id="settings-btn">settings</button>
+                <button id="delete">delete</button>
                 <button id="add-btn">+ add new</button>
             </div>
         </header>
@@ -30,11 +61,3 @@
     </body>
 </html>
 
-
-<!-- <div class="container">
-    <input class="input-field" id="reminderTitle" type="text" placeholder="name">
-    <textarea class="input-field" id="reminderDescription" placeholder="task"></textarea>
-    <input class="input-field" id="reminderTime" type="datetime-local">
-    <button onclick="addReminder()">add reminder</button>
-    <div class="reminder-list" id="reminderList"></div>
-</div> -->
