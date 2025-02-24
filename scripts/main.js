@@ -1,4 +1,6 @@
 import { createTask } from "./ui.js";
+import { enableDragAndDrop } from "./ui.js";
+
 
 document.addEventListener("DOMContentLoaded", () => {
     const addButton = document.getElementById("add-btn");
@@ -28,6 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
+    enableDragAndDrop();
 
 });
 
@@ -55,11 +58,11 @@ function filterTasks(container) {
     const endDateInput = document.getElementById('end-date');
 
     filterBtn.addEventListener('click', () => {
-        filterModal.style.display = 'flex';  // Открываем модальное окно с фильтрами
+        filterModal.style.display = 'flex';  
     });
 
     applyFiltersBtn.addEventListener('click', () => {
-        filterModal.style.display = 'none';  // Закрываем модальное окно
+        filterModal.style.display = 'none';  
         performSearch();
     });
 
@@ -131,6 +134,3 @@ function filterTasks(container) {
         }
     });
 }
-
-
-
