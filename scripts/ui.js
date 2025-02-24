@@ -10,6 +10,7 @@ export function createTask(task = { id: Date.now(), description: '', time: '', c
     taskDescription.value = task.description;
 
     const timeReminder = document.createElement('input');
+    timeReminder.id = 'date';
     timeReminder.classList.add('input-field');
     timeReminder.type = 'datetime-local';
     timeReminder.value = task.time;

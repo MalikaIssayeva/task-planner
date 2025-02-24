@@ -175,3 +175,56 @@ button.input-field:hover {
     display: none;
 }
 
+@media screen and (max-width: 570px) {
+    .header {
+        box-sizing: content-box;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .logo {
+        display: none;
+    }
+
+    #search {
+        font-size: 14px;
+    }
+
+    .search-bar button,
+    .header-actions button {
+        font-size: 12px;
+    }
+
+    .container {
+        box-sizing: content-box;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 70%;
+        flex-wrap: wrap;
+        flex-direction: column;
+        padding: 1rem 2rem;
+        font-size: 14px;
+        margin-top: 40px;
+        margin-left: 4px;
+    }
+
+    .input-field {
+        padding: 0.8rem;
+        font-size: 14px;
+        width: 90%;
+    }
+
+    .input-field[type="checkbox"] {
+        width: auto;
+        margin-top: 10px;
+    }
+
+    #taskDescription {
+        width: 100%;
+        padding: 0.8rem;
+        font-size: 14px;
+    }
+}
