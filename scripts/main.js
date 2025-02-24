@@ -99,7 +99,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     enableDragAndDrop();
 
-    window.addEventListener('popstate', (event) => {
+    window.addEventListener('popstate', () => {
         loadStateFromURL();
         loadTasks();
         filterInstance.performSearch();
