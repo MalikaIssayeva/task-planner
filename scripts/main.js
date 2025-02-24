@@ -1,22 +1,88 @@
 import { createTask } from "./ui.js";
 import { enableDragAndDrop } from "./ui.js";
 
+function updateURLState() {
+    try {
+        const state = {
+            search: document.getElementById('search').value,
+            statusFilter: document.getElementById('status-filter').value,
+            alphabeticalFilter: document.getElementById('alphabetical-filter').value,
+            dateSortFilter: document.getElementById('date-sort').value,
+            startDate: document.getElementById('start-date').value,
+            endDate: document.getElementById('end-date').value,
+            tasks: []
+        };
+
+        for (let key in localStorage) {
+            if (key.startsWith('task-')) {
+                const task = JSON.parse(localStorage.getItem(key));
+                state.tasks.push(task);
+            }
+        }
+
+        const stateStr = encodeURIComponent(JSON.stringify(state));
+        window.history.replaceState(state, '', `#${stateStr}`); 
+    } catch (error) {
+        console.error('Failed to update URL state:', error);
+    }
+}
+
+function loadStateFromURL() {
+    try {
+        if (!window.location.hash) return false;
+
+        const stateStr = decodeURIComponent(window.location.hash.slice(1));
+        const state = JSON.parse(stateStr);
+
+        for (let key in localStorage) {
+            if (key.startsWith('task-')) {
+                localStorage.removeItem(key);
+            }
+        }
+
+        if (state.search !== undefined) document.getElementById('search').value = state.search;
+        if (state.statusFilter) document.getElementById('status-filter').value = state.statusFilter;
+        if (state.alphabeticalFilter) document.getElementById('alphabetical-filter').value = state.alphabeticalFilter;
+        if (state.dateSortFilter) document.getElementById('date-sort').value = state.dateSortFilter;
+        if (state.startDate) document.getElementById('start-date').value = state.startDate;
+        if (state.endDate) document.getElementById('end-date').value = state.endDate;
+
+        if (Array.isArray(state.tasks)) {
+            state.tasks.forEach(task => {
+                if (task && task.id) {
+                    localStorage.setItem(`task-${task.id}`, JSON.stringify(task));
+                }
+            });
+        }
+
+        return true;
+    } catch (error) {
+        console.error('Failed to load state from URL:', error);
+        return false;
+    }
+}
 
 document.addEventListener("DOMContentLoaded", () => {
     const addButton = document.getElementById("add-btn");
     const taskList = document.getElementById("task-list");
     const deleteButton = document.getElementById("delete");
 
+    const stateLoaded = loadStateFromURL();
+    
     loadTasks();
-    filterTasks(taskList);
+    const filterInstance = filterTasks(taskList);
+    
+    if (stateLoaded) {
+        filterInstance.performSearch();
+    }
 
     addButton.addEventListener("click", () => {
         const task = createTask();
         taskList.appendChild(task);
+        updateURLState();
     });
 
     deleteButton.addEventListener("click", () => {
-
         document.querySelectorAll('.select-task').forEach(checkbox => {
             checkbox.classList.toggle('hidden'); 
         });
@@ -28,14 +94,21 @@ document.addEventListener("DOMContentLoaded", () => {
             localStorage.removeItem(`task-${taskId}`); 
             taskContainer.remove(); 
         });
+        updateURLState();
     });
 
     enableDragAndDrop();
 
+    window.addEventListener('popstate', (event) => {
+        loadStateFromURL();
+        loadTasks();
+        filterInstance.performSearch();
+    });
 });
 
 export function loadTasks() {
     const taskList = document.getElementById("task-list");
+    taskList.innerHTML = ''; 
     for (let key in localStorage) {
         if (key.startsWith('task-')) {
             const task = JSON.parse(localStorage.getItem(key));
@@ -64,6 +137,7 @@ function filterTasks(container) {
     applyFiltersBtn.addEventListener('click', () => {
         filterModal.style.display = 'none';  
         performSearch();
+        updateURLState();
     });
 
     function performSearch() {
@@ -89,6 +163,7 @@ function filterTasks(container) {
             if (endDate) endDate.setHours(23, 59, 59, 999);
 
             tasks = tasks.filter(task => {
+                if (!task.time) return false;
                 const taskDate = new Date(task.time);
                 taskDate.setHours(0, 0, 0, 0);
 
@@ -114,9 +189,9 @@ function filterTasks(container) {
 
         const dateSortValue = dateSortFilter.value;
         if (dateSortValue === 'asc') {
-            tasks.sort((a, b) => new Date(a.time) - new Date(b.time));
+            tasks.sort((a, b) => new Date(a.time || 0) - new Date(b.time || 0));
         } else if (dateSortValue === 'desc') {
-            tasks.sort((a, b) => new Date(b.time) - new Date(a.time));
+            tasks.sort((a, b) => new Date(b.time || 0) - new Date(a.time || 0));
         }
 
         container.innerHTML = '';
@@ -126,11 +201,19 @@ function filterTasks(container) {
         });
     }
 
-    goBtn.addEventListener('click', performSearch);
+    goBtn.addEventListener('click', () => {
+        performSearch();
+        updateURLState();
+    });
 
     searchInput.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
             performSearch();
+            updateURLState();
         }
     });
+
+    return {
+        performSearch
+    };
 }
