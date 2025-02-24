@@ -241,3 +241,70 @@ button.input-field:hover {
         background: rgb(176, 196, 180);
     }
 }
+
+@media screen and (max-width: 810px) {
+    .header {
+        box-sizing: border-box;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        padding: 1rem;
+        height: 80px;
+    }
+
+    .logo {
+        display: none;
+    }
+
+    .search-bar button,
+    .header-actions button {
+        background: rgb(176, 196, 180);
+    }
+
+    .container {
+        box-sizing: content-box;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 70%;
+        flex-wrap: wrap;
+        flex-direction: column;
+        padding: 1rem 2rem;
+        font-size: 14px;
+        margin-top: 40px;
+        margin-left: 4px;
+    }
+
+    .input-field {
+        padding: 0.8rem;
+        font-size: 14px;
+        width: 90%;
+    }
+
+    .input-field[type="checkbox"] {
+        width: auto;
+        margin-top: 10px;
+    }
+
+    #taskDescription {
+        width: 100%;
+        padding: 0.8rem;
+        font-size: 14px;
+    }
+
+    #filter-modal {
+        display: none;
+        position: fixed;
+        left: 10%;
+        width: 70%;
+        height: 80%;
+        background-color: transparent;
+        justify-content: center;
+        align-items: center;
+    }
+
+    #search-btn {
+        background: rgb(176, 196, 180);
+    }
+}
